@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desktop_shortcut_title">桌面快捷栏</string>
+    <string name="desktop_shortcut_hint">已选 %1$d/%2$d 项。按选中顺序从左到右排列，再按一次可移除。</string>
+    <string name="family_mode_hint">桌面只显示选中的应用，退出需要家长密码。开启下方的自动进入选项后，电视下次开机或唤醒时会进入此模式。</string>
+    <string name="cc_shuffle_wallpaper">更换壁纸</string>
+    <string name="cc_wallpaper_unavailable">当前类型暂时没有其他可用壁纸。</string>
+    <string name="cc_wallpaper_switching">正在更换壁纸…</string>
+    <string name="family_startup">开机自动进入此模式</string>
+    <string name="island_media_previous">上一首</string>
+    <string name="island_media_pause">暂停</string>
+    <string name="island_media_play">播放</string>
+    <string name="island_media_next">下一首</string>
+    <string name="island_media_collapse">收起</string>
+    <string name="island_media_controls">音乐面板</string>
+    <string name="island_media_hint">按确定键打开播放器，长按确定键展开音乐面板。</string>
+</resources>

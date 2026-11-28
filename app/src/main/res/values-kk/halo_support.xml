@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_entry">Қолдау | Байланыс · Қате · Ұсыныс</string>
+    <string name="support_title">HaloTV-ді қолдау</string>
+    <string name="support_story">HaloTV теледидарыңызды қолдануды жеңілдетсе, бір кесе кофеге шақыра аласыз. Қолдауыңыз басқа теледидарларға бейімдеуге және сіздер хабарлаған ақауларды түзетуге көмектеседі.</string>
+    <string name="support_role">HaloTV әзірлеушісі</string>
+    <string name="support_voluntary">Қолдану тегін · Қолдау ерікті</string>
+    <string name="support_credit">Aerial негізінде · Авторы мен үлес қосқандарға рақмет</string>
+    <string name="support_contact">Автормен байланыс</string>
+    <string name="support_feedback">Мәселені хабарлау</string>
+    <string name="support_greeting">Ойыңыз бар ма? Әңгімелесейік.</string>
+    <string name="support_wechat">WeChat</string>
+    <string name="support_douyin">Douyin</string>
+    <string name="support_xhs">Xiaohongshu</string>
+    <string name="support_scan_contact">Байланысу үшін сканерлеңіз</string>
+    <string name="support_email">Эл. пошта</string>
+    <string name="support_back">Қолдауға қайту</string>
+    <string name="support_intro">Телефоннан GitHub Issues арқылы хабарлаңыз.</string>
+    <string name="support_scan">Телефонмен сканерлеңіз</string>
+    <string name="support_step_scan">Код арқылы диагностиканы ашыңыз</string>
+    <string name="support_step_network">Телефон мен теледидарды бір желіге қосыңыз.</string>
+    <string name="support_step_copy">Диагностика деректерін көшіріңіз</string>
+    <string name="support_step_buttons">Диагностиканы көрсетіп, GitHub-қа өтіңіз.</string>
+    <string name="support_step_send">Мәселені сипаттап, жіберіңіз</string>
+    <string name="support_step_details">Деректерді қойып, ақауды қайталау қадамдарын жазыңыз.</string>
+    <string name="support_direct_title">Код арқылы GitHub-ты ашыңыз</string>
+    <string name="support_direct_reason">Теледидардың жергілікті диагностика беті қолжетімсіз.</string>
+    <string name="support_direct_device">Теледидар және нұсқа деректерін жазыңыз</string>
+    <string name="support_direct_fields">Теледидар моделін, Android және HaloTV нұсқасын жазыңыз.</string>
+    <string name="support_direct_steps">Ақауды, іс-әрекеттеріңізді және күтілген нәтижені сипаттаңыз.</string>
+    <string name="support_loading">Кері байланыс коды дайындалуда…</string>
+    <string name="support_retry">Кодты қайта жасау</string>
+    <string name="support_github_form">GitHub хабарлама үлгісі</string>
+</resources>

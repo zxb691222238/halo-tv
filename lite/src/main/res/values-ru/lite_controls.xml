@@ -1,0 +1,34 @@
+<resources>
+    <string name="lite_clean_protected">Воспроизведение или защищённая сеть активны. Очистка пропущена.</string>
+    <string name="lite_clean_failed">Система не разрешила очистку.</string>
+    <string name="lite_power_service_title">Меню питания Halo TV Lite</string>
+    <string name="lite_power_service_description">Открывает только системное меню питания. Не читает экран и не перехватывает Home.</string>
+    <string name="lite_power_help">Открывает меню питания ТВ. Сон, выключение и перезапуск зависят от системы. Некоторые ТВ сразу запускают отсчёт выключения. На Android 5.0+ сначала включите службу меню питания.</string>
+    <string name="lite_power_old">Старая система не предоставляет меню питания приложениям. Используйте кнопку питания пульта.</string>
+    <string name="lite_power_enable_hint">Сначала включите службу меню питания Halo TV Lite и вернитесь сюда.</string>
+    <string name="lite_power_enable">Включить службу питания</string>
+    <string name="lite_online_wallpaper">Онлайн-обои</string>
+    <string name="lite_local_wallpaper">Локальные обои</string>
+    <string name="lite_category_appearance">Внешний вид</string>
+    <string name="lite_category_apps">Приложения и Dock</string>
+    <string name="lite_category_remote">Пульт и звук</string>
+    <string name="lite_contact_wechat">WeChat</string>
+    <string name="lite_contact_douyin">Douyin</string>
+    <string name="lite_contact_xhs">Xiaohongshu</string>
+    <string name="lite_contact_enlarge">Выберите QR-код и нажмите OK для увеличения.</string>
+    <string name="lite_contact_scan">Сканировать код</string>
+    <string name="lite_online_saver">Изображения из Интернета</string>
+    <string name="lite_online_saver_hint">Показывает сохранённые изображения из Интернета. До первой загрузки используются встроенные изображения.</string>
+    <string name="lite_guard_title">Защита главного экрана Halo TV Lite</string>
+    <string name="lite_guard_description">Возвращает в Halo TV Lite по кнопке «Домой». При запуске может вернуть экран из системного меню. Содержимое экрана не читается.</string>
+    <string name="lite_guard_open">Включить или выключить защиту</string>
+    <string name="lite_guard_hint">Включите или выключите защиту Halo TV Lite в специальных возможностях. Если после перезапуска служба не подключается, проверьте автозапуск в настройках приложений телевизора.</string>
+    <string name="lite_guard_unsupported">Защита · требуется Android 5.0 или новее</string>
+    <string name="lite_guard_off">Защита · выключена</string>
+    <string name="lite_guard_waiting">Защита · разрешена, служба не подключена</string>
+    <string name="lite_guard_connected">Защита · служба подключена</string>
+    <string name="lite_shortcuts">Ярлыки на рабочем столе</string>
+    <string name="lite_shortcuts_hint">Можно выбрать до трёх ярлыков. Уберите один, чтобы добавить другой.</string>
+    <string name="lite_shuffle_wallpaper">Сменить обои</string>
+    <string name="lite_shuffle_unavailable">В этой группе нет других обоев.</string>
+</resources>

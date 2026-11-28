@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desktop_shortcut_title">Ярлики</string>
+    <string name="desktop_shortcut_hint">Вибрано %1$d з %2$d. Ярлики зʼявляться в порядку вибору. Натисніть ще раз, щоб прибрати.</string>
+    <string name="family_mode_hint">На робочому столі видно лише вибрані програми. Для виходу потрібен батьківський PIN-код. Увімкніть автоматичний вхід нижче, щоб повертатися в цей режим, коли телевізор вмикається або виходить із режиму очікування.</string>
+    <string name="cc_shuffle_wallpaper">Змінити шпалери</string>
+    <string name="cc_wallpaper_unavailable">Інші шпалери цього типу зараз недоступні.</string>
+    <string name="cc_wallpaper_switching">Зміна шпалер…</string>
+    <string name="family_startup">Вхід при ввімкненні</string>
+    <string name="island_media_previous">Назад</string>
+    <string name="island_media_pause">Пауза</string>
+    <string name="island_media_play">Грати</string>
+    <string name="island_media_next">Далі</string>
+    <string name="island_media_collapse">Згорнути</string>
+    <string name="island_media_controls">Керування музикою</string>
+    <string name="island_media_hint">Натисніть OK для відкриття плеєра. Утримуйте OK для керування музикою.</string>
+</resources>

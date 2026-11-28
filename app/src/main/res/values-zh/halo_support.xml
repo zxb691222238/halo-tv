@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_entry">打赏｜联系作者·问题反馈·功能建议</string>
+    <string name="support_title">支持 HaloTV</string>
+    <string name="support_story">如果 HaloTV 让你家的电视用起来更顺手，欢迎请我喝杯咖啡。\n你的打赏会支持我继续适配更多电视、修复大家反馈的问题。</string>
+    <string name="support_role">HaloTV 维护者</string>
+    <string name="support_voluntary">免费使用　自愿打赏</string>
+    <string name="support_credit">基于 Aerial 二次开发 · 感谢原作者与贡献者</string>
+    <string name="support_contact">联系作者</string>
+    <string name="support_feedback">问题反馈</string>
+    <string name="support_greeting">有想法，欢迎来聊聊。</string>
+    <string name="support_wechat">微信</string>
+    <string name="support_douyin">抖音</string>
+    <string name="support_xhs">小红书</string>
+    <string name="support_scan_contact">扫码联系</string>
+    <string name="support_email">邮箱</string>
+    <string name="support_back">返回支持页</string>
+    <string name="support_intro">在手机上提交到 GitHub Issues。</string>
+    <string name="support_scan">用手机扫码</string>
+    <string name="support_step_scan">扫码打开诊断页</string>
+    <string name="support_step_network">手机与电视需连接同一网络</string>
+    <string name="support_step_copy">生成并复制诊断信息</string>
+    <string name="support_step_buttons">点「显示诊断信息」，再点「去 GitHub 反馈」</string>
+    <string name="support_step_send">描述问题并提交</string>
+    <string name="support_step_details">粘贴诊断，写清故障和复现步骤</string>
+    <string name="support_direct_title">扫码打开 GitHub</string>
+    <string name="support_direct_reason">电视当前无法提供局域网诊断页</string>
+    <string name="support_direct_device">填写电视与版本信息</string>
+    <string name="support_direct_fields">填写电视型号、Android 版本及 HaloTV 版本</string>
+    <string name="support_direct_steps">写清故障、操作步骤及预期结果</string>
+    <string name="support_loading">正在准备反馈二维码…</string>
+    <string name="support_retry">重新生成二维码</string>
+    <string name="support_github_form">GitHub 反馈表单</string>
+</resources>

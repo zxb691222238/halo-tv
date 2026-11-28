@@ -1,0 +1,34 @@
+<resources>
+    <string name="lite_clean_protected">Ойнату немесе қорғалған желі белсенді. Тазалау өткізілді.</string>
+    <string name="lite_clean_failed">Жүйе тазалауға рұқсат бермеді.</string>
+    <string name="lite_power_service_title">Halo TV Lite қуат мәзірі</string>
+    <string name="lite_power_service_description">Тек жүйенің қуат мәзірін ашады. Экранды оқымайды және Home пернесін ұстамайды.</string>
+    <string name="lite_power_help">ТВ қуат мәзірін ашады. Күту, өшіру және қайта іске қосу жүйеге байланысты. Кейбір ТВ бірден өшіруді бастайды. Android 5.0+ жүйесінде алдымен қуат мәзірі қызметін қосыңыз.</string>
+    <string name="lite_power_old">Ескі жүйе қолданбаларға қуат мәзірін ашпайды. Қашықтан басқару пультінің қуат пернесін пайдаланыңыз.</string>
+    <string name="lite_power_enable_hint">Алдымен Halo TV Lite қуат мәзірі қызметін қосып, осында оралыңыз.</string>
+    <string name="lite_power_enable">Қуат қызметін қосу</string>
+    <string name="lite_online_wallpaper">Онлайн тұсқағаз</string>
+    <string name="lite_local_wallpaper">Жергілікті тұсқағаз</string>
+    <string name="lite_category_appearance">Сыртқы көрініс</string>
+    <string name="lite_category_apps">Қолданбалар және Dock</string>
+    <string name="lite_category_remote">Пульт және дыбыс</string>
+    <string name="lite_contact_wechat">WeChat</string>
+    <string name="lite_contact_douyin">Douyin</string>
+    <string name="lite_contact_xhs">Xiaohongshu</string>
+    <string name="lite_contact_enlarge">QR кодын таңдап, үлкейту үшін OK басыңыз.</string>
+    <string name="lite_contact_scan">Кодты сканерлеу</string>
+    <string name="lite_online_saver">Онлайн суреттер</string>
+    <string name="lite_online_saver_hint">Кэштелген онлайн суреттерді көрсетеді. Алғашқы жүктеуге дейін кірістірілген суреттер пайдаланылады.</string>
+    <string name="lite_guard_title">Halo TV Lite басты экран қорғанысы</string>
+    <string name="lite_guard_description">Басты экран пернесін басқанда Halo TV Lite қолданбасына қайтарады. Іске қосылғанда жүйелік экраннан қайтара алады. Экран мазмұнын оқымайды.</string>
+    <string name="lite_guard_open">Қорғанысты қосу не өшіру</string>
+    <string name="lite_guard_hint">Арнайы мүмкіндіктерде Halo TV Lite қорғанысын қосыңыз немесе өшіріңіз. Қайта іске қосқаннан кейін қызмет қосылмаса, теледидардың қолданба баптауларынан автоқосуды тексеріңіз.</string>
+    <string name="lite_guard_unsupported">Қорғаныс · Android 5.0 немесе одан жаңа нұсқа қажет</string>
+    <string name="lite_guard_off">Қорғаныс · өшірулі</string>
+    <string name="lite_guard_waiting">Қорғаныс · рұқсат берілген, қызмет қосылмаған</string>
+    <string name="lite_guard_connected">Қорғаныс · қызмет қосылған</string>
+    <string name="lite_shortcuts">Жұмыс үстелінің төте жолдары</string>
+    <string name="lite_shortcuts_hint">Үш төте жолға дейін таңдаңыз. Басқасын қосу үшін біреуін алып тастаңыз.</string>
+    <string name="lite_shuffle_wallpaper">Тұсқағазды ауыстыру</string>
+    <string name="lite_shuffle_unavailable">Бұл топта басқа тұсқағаз жоқ.</string>
+</resources>

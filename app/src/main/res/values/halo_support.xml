@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_entry">Tip | Contact · Feedback · Feature ideas</string>
+    <string name="support_title">Support HaloTV</string>
+    <string name="support_story">If HaloTV makes your TV easier to use, you’re welcome to buy me a coffee. Your support helps me bring HaloTV to more TVs and fix the problems you report.</string>
+    <string name="support_role">HaloTV maintainer</string>
+    <string name="support_voluntary">Free to use · Tips are voluntary</string>
+    <string name="support_credit">Based on Aerial · Thanks to its author and contributors</string>
+    <string name="support_contact">Contact the author</string>
+    <string name="support_feedback">Report a problem</string>
+    <string name="support_greeting">Have an idea? Let’s talk.</string>
+    <string name="support_wechat">WeChat</string>
+    <string name="support_douyin">Douyin</string>
+    <string name="support_xhs">Xiaohongshu</string>
+    <string name="support_scan_contact">Scan to connect</string>
+    <string name="support_email">Email</string>
+    <string name="support_back">Back to support</string>
+    <string name="support_intro">Send your report to GitHub Issues from your phone.</string>
+    <string name="support_scan">Scan with your phone</string>
+    <string name="support_step_scan">Scan to open diagnostics</string>
+    <string name="support_step_network">Connect your phone and TV to the same network.</string>
+    <string name="support_step_copy">Generate and copy diagnostics</string>
+    <string name="support_step_buttons">Tap “Show diagnostics”, then “Report on GitHub”.</string>
+    <string name="support_step_send">Describe the problem and submit</string>
+    <string name="support_step_details">Paste the report and explain how to reproduce the issue.</string>
+    <string name="support_direct_title">Scan to open GitHub</string>
+    <string name="support_direct_reason">The TV’s local diagnostics page is unavailable.</string>
+    <string name="support_direct_device">Enter your TV and version details</string>
+    <string name="support_direct_fields">Include your TV model, Android version and HaloTV edition.</string>
+    <string name="support_direct_steps">Describe what happened, your steps and the expected result.</string>
+    <string name="support_loading">Preparing the feedback code…</string>
+    <string name="support_retry">Generate code again</string>
+    <string name="support_github_form">GitHub issue form</string>
+</resources>

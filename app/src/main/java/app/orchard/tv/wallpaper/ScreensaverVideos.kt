@@ -1,0 +1,232 @@
+package app.orchard.tv.wallpaper
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.media.MediaMetadataRetriever
+import android.util.Log
+import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.util.UUID
+
+data class ScreensaverVideo(val id: String, val name: String, val file: File)
+
+/** The owner's local films. No videos are bundled with Aerial or fetched from a third-party host. */
+object ScreensaverVideos {
+    /** Under 2^31, so a film never reaches a path that counts bytes in an int. */
+    const val MAX_FILE_BYTES = 2_000_000_000L
+    /** Disk space left for Android and other apps. Independent of RAM. */
+    private const val KEEP_FREE_BYTES = 256L * 1024 * 1024
+    private const val MAX_VIDEOS = 64
+    private val idPattern = Regex("[a-f0-9]{32}")
+
+    private fun directory(context: Context) = File(context.filesDir, "screensaver-videos").apply { mkdirs() }
+
+    /** Call off the main thread, including when assembling the phone page's state. */
+    @Synchronized
+    fun all(context: Context): List<ScreensaverVideo> = directory(context).listFiles().orEmpty()
+        .filter { it.isDirectory && idPattern.matches(it.name) }
+        .mapNotNull(::readVideo)
+        .sortedBy { it.id }
+
+    /** During wallpaper playback the frame sampler already knows its film ID. */
+    fun find(context: Context, id: String): ScreensaverVideo? =
+        if (idPattern.matches(id)) readVideo(File(directory(context), id)) else null
+
+    private fun readVideo(dir: File): ScreensaverVideo? = runCatching {
+        val file = File(dir, "video.mp4").takeIf { it.isFile && it.length() > 0 } ?: return@runCatching null
+        val name = JSONObject(File(dir, "info.json").readText()).getString("name")
+        ScreensaverVideo(dir.name, name, file)
+    }.getOrNull()
+
+    /**
+     * How large one more film may be (issue #1164; 512 MB in all before). The films may take half of
+     * the room they and the free space make together, never the last [KEEP_FREE_BYTES]: the owner
+     * chose them, unlike the aerial cache, which takes a quarter and evicts itself. [pending] is an
+     * upload already written to the same storage, so its bytes count as free.
+     */
+    fun room(context: Context, pending: Long = 0): Long {
+        val films = all(context)
+        if (films.size >= MAX_VIDEOS) return 0
+        val stored = films.sumOf { it.file.length() }
+        val free = directory(context).usableSpace + pending
+        return uploadBudget(free, stored)
+    }
+
+    internal fun uploadBudget(free: Long, stored: Long): Long =
+        minOf((free - stored) / 2, free - KEEP_FREE_BYTES, MAX_FILE_BYTES).coerceAtLeast(0)
+
+    // A phone on a congested Wi-Fi connection may pause between reads on an otherwise healthy upload.
+    const val UPLOAD_IDLE_MS = 30_000
+
+    internal enum class UploadError(val key: String) {
+        UnsupportedType("unsupported_type"), EmptyFile("empty_file"), TooLarge("too_large"),
+        InsufficientRoom("insufficient_room"), Interrupted("interrupted"),
+        InvalidVideo("invalid_video"), StorageError("storage_error"),
+    }
+
+    internal data class UploadResult(val video: ScreensaverVideo? = null, val error: UploadError? = null)
+
+    internal fun uploadError(context: Context, name: String, length: Long): UploadError? = when {
+        titleOf(name) == null -> UploadError.UnsupportedType
+        length <= 0 -> UploadError.EmptyFile
+        length > MAX_FILE_BYTES -> UploadError.TooLarge
+        length > room(context) -> UploadError.InsufficientRoom
+        else -> null
+    }
+
+    /** Write straight to the library while the network streams the bytes. */
+    internal fun receive(context: Context, input: InputStream, length: Long, name: String): UploadResult {
+        uploadError(context, name, length)?.let { return UploadResult(error = it) }
+        val part = File(directory(context), "import-${UUID.randomUUID().toString().replace("-", "")}.part")
+        return try {
+            part.outputStream().use { out ->
+                val buffer = ByteArray(256 * 1024)
+                var left = length
+                while (left > 0) {
+                    val n = try {
+                        input.read(buffer, 0, minOf(buffer.size.toLong(), left).toInt())
+                    } catch (_: IOException) {
+                        return UploadResult(error = UploadError.Interrupted)
+                    }
+                    if (n < 0) return UploadResult(error = UploadError.Interrupted)
+                    out.write(buffer, 0, n)
+                    left -= n
+                }
+            }
+            store(context, part, name)
+        } catch (e: IOException) {
+            Log.w("AerialVideos", "could not write incoming video", e)
+            UploadResult(error = UploadError.StorageError)
+        } finally { part.delete() }
+    }
+
+    /** A small JPEG generated by the uploader, never a second video decoder on the TV. */
+    fun savePoster(context: Context, id: String, input: InputStream, length: Long): Boolean {
+        if (!idPattern.matches(id) || length !in 1..(2L * 1024 * 1024)) return false
+        val dir = File(directory(context), id)
+        if (!dir.isDirectory || !File(dir, "video.mp4").isFile) return false
+        return try {
+            val bytes = input.readNBytesCompat(length.toInt()) ?: return false
+            if (bytes.size < 3 || bytes[0] != 0xff.toByte() || bytes[1] != 0xd8.toByte() || bytes[2] != 0xff.toByte()) return false
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            if (bounds.outWidth !in 1..1920 || bounds.outHeight !in 1..1080) return false
+            // Receiving a JPEG can take the entire network timeout. Only publishing it
+            // needs to be serialized with another upload or deletion of the target film.
+            val part = File.createTempFile("poster-", ".part", dir)
+            try {
+                part.writeBytes(bytes)
+                synchronized(this) {
+                    File(dir, "video.mp4").isFile && part.renameTo(File(dir, "poster.jpg"))
+                }
+            } finally { part.delete() }
+        } catch (e: IOException) {
+            Log.w("AerialVideos", "video poster upload failed", e)
+            false
+        }
+    }
+
+    private fun InputStream.readNBytesCompat(length: Int): ByteArray? {
+        val bytes = ByteArray(length)
+        var offset = 0
+        while (offset < length) {
+            val count = read(bytes, offset, length - offset)
+            if (count <= 0) return null
+            offset += count
+        }
+        return bytes
+    }
+
+    /** The upload is already on disk and is taken over. Validate it first, and publish a complete directory. */
+    @Synchronized
+    internal fun store(context: Context, upload: File, name: String): UploadResult {
+        val root = directory(context)
+        // Only abandoned imports, never a film that has been published or one being copied now.
+        root.listFiles()?.filter { it.name.startsWith("import-") && it.lastModified() < System.currentTimeMillis() - 3_600_000 }
+            ?.forEach { it.deleteRecursively() }
+        val size = upload.length()
+        if (size <= 0) return UploadResult(error = UploadError.EmptyFile)
+        if (size > MAX_FILE_BYTES) return UploadResult(error = UploadError.TooLarge)
+        if (size > room(context, pending = size)) return UploadResult(error = UploadError.InsufficientRoom)
+        val title = titleOf(name) ?: return UploadResult(error = UploadError.UnsupportedType)
+        val metadata = MediaMetadataRetriever()
+        val valid = try {
+            metadata.setDataSource(upload.absolutePath)
+            // Some vendor extractors omit HAS_VIDEO for valid HEVC/4K files but still report
+            // dimensions. Accept those without assuming the device can actually decode them.
+            val hasVideo = metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes" ||
+                ((metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0) > 0 &&
+                    (metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0) > 0)
+            hasVideo && (metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0) > 0
+        } catch (_: Exception) { false } finally { runCatching { metadata.release() } } || hasVideoTrack(upload)
+        if (!valid) {
+            Log.w("AerialVideos", "screensaver video refused: no video track found in $size bytes")
+            return UploadResult(error = UploadError.InvalidVideo)
+        }
+
+        val id = UUID.randomUUID().toString().replace("-", "")
+        val staging = File(root, "import-$id")
+        val target = File(root, id)
+        return try {
+            check(staging.mkdir())
+            // The upload is already on the same volume: moving it saves writing up to 2 GB again on
+            // a TV's slow storage. Copy where it cannot move.
+            val film = File(staging, "video.mp4")
+            if (!upload.renameTo(film)) {
+                check(root.usableSpace >= size + 16L * 1024 * 1024)
+                upload.copyTo(film)
+            }
+            File(staging, "info.json").writeText(JSONObject().put("name", title).toString())
+            check(staging.renameTo(target))
+            UploadResult(video = ScreensaverVideo(id, title, File(target, "video.mp4")))
+        } catch (e: Exception) {
+            Log.w("AerialVideos", "could not store a screensaver video", e)
+            UploadResult(error = UploadError.StorageError)
+        } finally { staging.deleteRecursively() }
+    }
+
+    /**
+     * The container's own reading, for TVs whose MediaMetadataRetriever reads nothing: Skyworth
+     * 8H93 G720S (HiSilicon V600, Android 5.0) refused every film, even a 2 s baseline H.264
+     * MP4, while its player plays them (issue #1558, the reporter's logcat).
+     */
+    private fun hasVideoTrack(file: File): Boolean {
+        // Shared with Lite, which runs from Android 4.0; MediaExtractor came in 4.1.
+        if (android.os.Build.VERSION.SDK_INT < 16) return false
+        val extractor = android.media.MediaExtractor()
+        return try {
+            extractor.setDataSource(file.absolutePath)
+            (0 until extractor.trackCount).any {
+                extractor.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME)?.startsWith("video/") == true
+            }
+        } catch (_: Exception) { false } finally { runCatching { extractor.release() } }
+    }
+
+    @Synchronized
+    fun delete(context: Context, id: String): Boolean {
+        if (!idPattern.matches(id)) return false
+        val dir = File(directory(context), id)
+        return dir.isDirectory && dir.deleteRecursively()
+    }
+
+    private const val MAX_TITLE_LENGTH = 120
+
+    /**
+     * The film's title from the uploaded file's [name], or null if it is no MP4 or MOV. The
+     * extension is read before the title is cut to [MAX_TITLE_LENGTH]: cut first, a long name lost
+     * its .mp4 and the film was refused (found by geitezhang, PR #1033).
+     */
+    internal fun titleOf(name: String): String? {
+        val fileName = name.substringAfterLast('/').substringAfterLast('\\')
+        val dot = fileName.lastIndexOf('.')
+        if (dot <= 0) return null
+        val extension = fileName.substring(dot)
+        if (extension.lowercase() !in setOf(".mp4", ".mov")) return null
+        var end = minOf(dot, MAX_TITLE_LENGTH - extension.length)
+        // Never through a surrogate pair: half a character cannot be stored.
+        if (end in 1 until dot && Character.isHighSurrogate(fileName[end - 1])) end--
+        return fileName.substring(0, end) + extension
+    }
+}

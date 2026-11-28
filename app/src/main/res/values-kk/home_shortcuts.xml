@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desktop_shortcut_title">Таңбашалар</string>
+    <string name="desktop_shortcut_hint">%2$d таңбашаның %1$d таңдалды. Таңбашалар таңдалған ретпен орналасады. Алып тастау үшін қайта басыңыз.</string>
+    <string name="family_mode_hint">Бұл экранда тек таңдалған қолданбалар көрсетіледі. Шығу үшін ата-ананың PIN коды қажет. Теледидар қосылғанда немесе күту режимінен шыққанда осы режимге оралу үшін төмендегі автоматты кіруді қосыңыз.</string>
+    <string name="cc_shuffle_wallpaper">Тұсқағаз ауыстыру</string>
+    <string name="cc_wallpaper_unavailable">Бұл түрдегі басқа тұсқағаз қазір қолжетімсіз.</string>
+    <string name="cc_wallpaper_switching">Тұсқағаз ауысуда…</string>
+    <string name="family_startup">Қосылғанда осы режимге кіру</string>
+    <string name="island_media_previous">Алдыңғысы</string>
+    <string name="island_media_pause">Кідірту</string>
+    <string name="island_media_play">Ойнату</string>
+    <string name="island_media_next">Келесісі</string>
+    <string name="island_media_collapse">Жию</string>
+    <string name="island_media_controls">Музыканы басқару</string>
+    <string name="island_media_hint">Ойнатқышты ашу үшін OK түймесін басыңыз. Музыканы басқару үшін OK түймесін басып тұрыңыз.</string>
+</resources>

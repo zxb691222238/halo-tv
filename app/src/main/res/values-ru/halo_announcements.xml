@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="halo_ann_entry">Объявления</string>
+    <string name="halo_ann_new">Новое объявление</string>
+    <string name="halo_ann_none">Объявлений нет. Проверяем новые сообщения.</string>
+    <string name="halo_ann_details">Подробнее</string>
+    <string name="halo_ann_later">Напомнить завтра</string>
+    <string name="halo_ann_stop">Больше не напоминать</string>
+    <string name="halo_ann_ack">Понятно</string>
+    <string name="halo_ann_fullscreen">Читать на весь экран</string>
+    <string name="halo_ann_compact">Свернуть</string>
+    <string name="halo_ann_read_hint">↑↓ Листать · → Кнопки · Можно делать снимки экрана</string>
+    <string name="halo_ann_progress">Прочитано: %1$d%%</string>
+    <string name="halo_update_compatible">Установить через систему</string>
+    <string name="halo_update_compatible_hint">Файл загружен, но окно установки не появилось? Повторите через системный установщик без новой загрузки. Подтвердите на ТВ.</string>
+</resources>

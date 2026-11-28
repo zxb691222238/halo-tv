@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desktop_shortcut_title">Shortcuts</string>
+    <string name="desktop_shortcut_hint">Selected %1$d of %2$d. Selection order sets the order on Home. Select again to remove.</string>
+    <string name="family_mode_hint">Only the apps you choose appear on this desktop. A parental PIN is required to leave. Enable automatic entry below to return to this mode when the TV starts or wakes.</string>
+    <string name="cc_shuffle_wallpaper">Change wallpaper</string>
+    <string name="cc_wallpaper_unavailable">No other wallpaper is available for this type.</string>
+    <string name="cc_wallpaper_switching">Changing wallpaper…</string>
+    <string name="family_startup">Enter at power-on</string>
+    <string name="island_media_previous">Previous</string>
+    <string name="island_media_pause">Pause</string>
+    <string name="island_media_play">Play</string>
+    <string name="island_media_next">Next</string>
+    <string name="island_media_collapse">Close</string>
+    <string name="island_media_controls">Music controls</string>
+    <string name="island_media_hint">Press OK to open the player. Hold OK for music controls.</string>
+</resources>

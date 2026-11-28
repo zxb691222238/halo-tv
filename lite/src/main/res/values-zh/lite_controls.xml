@@ -1,0 +1,34 @@
+<resources>
+    <string name="lite_clean_protected">正在播放音频或存在需要保护的网络连接，已跳过清理。</string>
+    <string name="lite_clean_failed">系统未允许此次后台清理，请稍后重试。</string>
+    <string name="lite_power_service_title">Halo TV Lite 电源菜单</string>
+    <string name="lite_power_service_description">仅在你主动选择时打开电视系统电源菜单，不读取屏幕内容，不接管 Home 键。</string>
+    <string name="lite_power_help">打开电视系统电源菜单，待机、关机、重启等选项由电视系统提供。部分电视会立即开始关机倒计时，请准备好用遥控器取消。Android 5.0 及以上首次使用需手动开启电源辅助服务。</string>
+    <string name="lite_power_old">此旧版安卓系统没有向普通应用开放系统电源菜单，请使用电视遥控器上的电源键。</string>
+    <string name="lite_power_enable_hint">请先手动开启 Halo TV Lite 电源菜单辅助服务，再返回此页使用。</string>
+    <string name="lite_power_enable">开启电源菜单辅助服务</string>
+    <string name="lite_online_wallpaper">在线壁纸</string>
+    <string name="lite_local_wallpaper">本地壁纸</string>
+    <string name="lite_category_appearance">桌面外观</string>
+    <string name="lite_category_apps">应用与 Dock</string>
+    <string name="lite_category_remote">遥控与声音</string>
+    <string name="lite_contact_wechat">微信</string>
+    <string name="lite_contact_douyin">抖音</string>
+    <string name="lite_contact_xhs">小红书</string>
+    <string name="lite_contact_enlarge">选择二维码后按确认键可放大查看。</string>
+    <string name="lite_contact_scan">扫码联系</string>
+    <string name="lite_online_saver">在线图片</string>
+    <string name="lite_online_saver_hint">轮播已缓存的在线图片。首次加载完成前，使用内置图片。</string>
+    <string name="lite_guard_title">Halo TV Lite 桌面守护</string>
+    <string name="lite_guard_description">按主页键时尝试回到 Halo TV Lite。开机进入原桌面时可尝试恢复，不读取屏幕内容。</string>
+    <string name="lite_guard_open">开启或关闭桌面守护</string>
+    <string name="lite_guard_hint">在无障碍设置中开启或关闭「Halo TV Lite 桌面守护」。重启后服务一直未连接，可在电视的应用设置里查看自启动权限。</string>
+    <string name="lite_guard_unsupported">桌面守护 · 需要 Android 5.0 或更高版本</string>
+    <string name="lite_guard_off">桌面守护 · 已关闭</string>
+    <string name="lite_guard_waiting">桌面守护 · 已授权，服务未连接</string>
+    <string name="lite_guard_connected">桌面守护 · 服务已连接</string>
+    <string name="lite_shortcuts">桌面快捷栏</string>
+    <string name="lite_shortcuts_hint">最多选 3 项。取消一项后可添加其他快捷方式。</string>
+    <string name="lite_shuffle_wallpaper">更换壁纸</string>
+    <string name="lite_shuffle_unavailable">当前分组没有其他壁纸可换。</string>
+</resources>

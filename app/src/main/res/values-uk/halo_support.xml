@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_entry">Підтримка | Зв’язок · Помилки · Ідеї</string>
+    <string name="support_title">Підтримати HaloTV</string>
+    <string name="support_story">Якщо з HaloTV вашим телевізором зручніше користуватися, можете пригостити мене кавою. Ваша підтримка допомагає адаптувати HaloTV для інших телевізорів і виправляти помилки.</string>
+    <string name="support_role">Розробник HaloTV</string>
+    <string name="support_voluntary">Безкоштовно · Підтримка за бажанням</string>
+    <string name="support_credit">На основі Aerial · Дякуємо автору й учасникам</string>
+    <string name="support_contact">Зв’язок з автором</string>
+    <string name="support_feedback">Повідомити про проблему</string>
+    <string name="support_greeting">Маєте ідею? Поговорімо.</string>
+    <string name="support_wechat">WeChat</string>
+    <string name="support_douyin">Douyin</string>
+    <string name="support_xhs">Xiaohongshu</string>
+    <string name="support_scan_contact">Скануйте для зв’язку</string>
+    <string name="support_email">Пошта</string>
+    <string name="support_back">Назад до підтримки</string>
+    <string name="support_intro">Надішліть відгук у GitHub Issues з телефона.</string>
+    <string name="support_scan">Скануйте телефоном</string>
+    <string name="support_step_scan">Відкрийте діагностику за кодом</string>
+    <string name="support_step_network">Підключіть телефон і ТВ до однієї мережі.</string>
+    <string name="support_step_copy">Зберіть і скопіюйте дані</string>
+    <string name="support_step_buttons">Натисніть «Показати діагностику», потім перейдіть у GitHub.</string>
+    <string name="support_step_send">Опишіть проблему та надішліть</string>
+    <string name="support_step_details">Вставте діагностику та вкажіть кроки для відтворення.</string>
+    <string name="support_direct_title">Відкрийте GitHub за кодом</string>
+    <string name="support_direct_reason">Локальна сторінка діагностики ТВ недоступна.</string>
+    <string name="support_direct_device">Вкажіть модель і версію</string>
+    <string name="support_direct_fields">Вкажіть модель ТВ, версію Android і редакцію HaloTV.</string>
+    <string name="support_direct_steps">Опишіть збій, свої дії й очікуваний результат.</string>
+    <string name="support_loading">Готуємо код для відгуку…</string>
+    <string name="support_retry">Створити код знову</string>
+    <string name="support_github_form">Форма GitHub</string>
+</resources>

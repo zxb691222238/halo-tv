@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desktop_shortcut_title">Ярлыки</string>
+    <string name="desktop_shortcut_hint">Выбрано %1$d из %2$d. Ярлыки появятся в порядке выбора. Нажмите ещё раз, чтобы убрать.</string>
+    <string name="family_mode_hint">На рабочем столе видны только выбранные приложения. Для выхода нужен родительский PIN-код. Включите автоматический вход ниже, чтобы возвращаться в этот режим при включении телевизора или выходе из режима ожидания.</string>
+    <string name="cc_shuffle_wallpaper">Сменить обои</string>
+    <string name="cc_wallpaper_unavailable">Другие обои этого типа сейчас недоступны.</string>
+    <string name="cc_wallpaper_switching">Смена обоев…</string>
+    <string name="family_startup">Вход при включении</string>
+    <string name="island_media_previous">Назад</string>
+    <string name="island_media_pause">Пауза</string>
+    <string name="island_media_play">Играть</string>
+    <string name="island_media_next">Далее</string>
+    <string name="island_media_collapse">Свернуть</string>
+    <string name="island_media_controls">Управление музыкой</string>
+    <string name="island_media_hint">Нажмите OK для открытия плеера. Удерживайте OK для управления музыкой.</string>
+</resources>

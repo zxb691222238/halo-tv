@@ -66,4 +66,4 @@ the affected Sharp firmware remain unverified; minSdk is still 14.
 
 ## 3.2.3 release
 
-The fixes are included in the 3.2.3 independent release (Standard/Guard code 220, Lite code 76). The earlier test-build results above are retained as history. See releases/RELEASE-3.2.3.md for the combined release scope. No TV/emulator validation is implied.
+The fixes are included in the 3.2.3 independent release (Standard/Guard code 220, Lite code 76). The earlier test-build results above are retained as history. See RELEASE-3.2.3.md for the combined release scope. No TV/emulator validation is implied.
