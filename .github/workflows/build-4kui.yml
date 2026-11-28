@@ -1,0 +1,29 @@
+name: Build HaloTV 4K UI APK
+on:
+  push:
+    branches: [src-3.6.1-4kui]
+    paths:
+      - 'app/**'
+      - '.github/workflows/build-4kui.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+      - name: Build Standard & Guard Debug APKs
+        run: ./gradlew :app:assembleStandardDebug :app:assembleGuardDebug --no-daemon
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: HaloTV-3.6.1-4kui-apks
+          path: |
+            app/build/outputs/apk/standard/debug/*.apk
+            app/build/outputs/apk/guard/debug/*.apk    
