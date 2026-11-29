@@ -54,7 +54,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("aerial")
+            signingConfig = signingConfigs.findByName("aerial") ?: signingConfigs.getByName("debug")
         }
     }
 
