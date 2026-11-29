@@ -20,7 +20,7 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Build Standard & Guard Debug APKs
-        run: ./gradlew :app:assembleStandardDebug :app:assembleGuardDebug --no-daemon
+        run: ./gradlew :app:assembleStandardDebug :app:assembleGuardDebug --configure-on-demand --no-configuration-cache --no-daemon
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
