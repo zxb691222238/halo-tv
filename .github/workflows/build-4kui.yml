@@ -4,6 +4,7 @@ on:
     branches: [src-3.6.1-4kui]
     paths:
       - 'app/**'
+      - 'lite/**'
       - '.github/workflows/build-4kui.yml'
   workflow_dispatch:
 jobs:
