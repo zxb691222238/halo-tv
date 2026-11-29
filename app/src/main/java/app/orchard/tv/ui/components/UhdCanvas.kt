@@ -64,21 +64,32 @@ object UhdCanvas {
     }
 
     private fun compute(context: Context): Float {
-    val p = prefs(context)
-val val forced = if (p.contains(FORCED)) p.getBoolean(FORCED, true) else true
-    fun no(reason: String) = 1f.also { why = reason }
-    if (Build.VERSION.SDK_INT < 29) return no("before Android 10")
-    if (!forced) return no("forced off")
-    val display = (context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)?.getDisplay(Display.DEFAULT_DISPLAY) ?: return no("no display")
-    val ui = context.resources.displayMetrics.let { maxOf(it.widthPixels, it.heightPixels) }
-    if (ui <= 0) return no("invalid UI size $ui")
-    if (ui >= 3840) return no("already native 4K ($ui UI)")
-    val mode = maxOf(display.mode.physicalWidth, display.mode.physicalHeight)
-    val supportedMax = display.supportedModes.maxOfOrNull { maxOf(it.physicalWidth, it.physicalHeight) } ?: 0
-        val detectedPanel = maxOf(mode, supportedMax, tclPanel(), vendorDisplayPanel(), sfMaxGraphicsWidth())
-        val panel = if (detectedPanel >= ui * 2) detectedPanel else 3840
-        if (panel < ui * 2) return no("mode $mode for a $ui UI")
-        why = "forced 4K: $panel (detected $detectedPanel) for a $ui UI"
+        val p = prefs(context)
+        // Discard the retired Halo 4K experiment once, including any earlier enabled choice.
+        if (!p.getBoolean("halo_4k_removed", false)) {
+            p.edit().remove(FORCED).putBoolean("halo_4k_removed", true).apply()
+        }
+        val forced = if (p.contains(FORCED)) p.getBoolean(FORCED, false) else null
+        fun no(reason: String) = 1f.also { why = reason }
+        if (Build.VERSION.SDK_INT < 29) return no("before Android 10")
+        if (forced == false) return no("forced off")
+        if (forced == null && p.getBoolean(SLOW, false)) return no("off: ${p.getString(SLOW_WHY, "too slow")}")
+        val display = (context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)?.getDisplay(Display.DEFAULT_DISPLAY) ?: return no("no display")
+        val ui = context.resources.displayMetrics.let { maxOf(it.widthPixels, it.heightPixels) }
+        val mode = maxOf(display.mode.physicalWidth, display.mode.physicalHeight)
+        // A 4K mode alone says nothing about the UI: most TV chips compose the UI on a 1080p
+        // graphics plane and only send video at 4K. Unless forced, only a chip that says it has a
+        // 4K UI plane gets it.
+        if (forced == null && !chipHas4kUi()) return no("auto: no 4K UI plane (mode $mode for a $ui UI)")
+        val panel = maxOf(mode, tclPanel())
+        // TCL 75Q10L (MT9655) did turn it on by itself, but its HWC composes the 4K surface on the
+        // GPU and sends 1080p to the panel all the same, so it was no sharper and cost about half
+        // a core more (#607); another MT9655 TCL drew Home at 51 ms a frame with it on (#736).
+        // Until a TV is seen to show it 1:1, it stays off unless forced.
+        if (forced == null) return no("auto: off until a 4K UI plane is seen to show it ($panel for a $ui UI)")
+        // Only whole steps up: a panel barely bigger than the UI gains nothing for 4× the pixels.
+        if (ui <= 0 || panel < ui * 2) return no("mode $mode for a $ui UI")
+        why = "${if (forced == true) "forced" else "auto"}: $panel for a $ui UI"
         return 2f
     }
 
@@ -88,7 +99,7 @@ val val forced = if (p.contains(FORCED)) p.getBoolean(FORCED, true) else true
         prefs(context).edit().putBoolean(SLOW, true).putString(SLOW_WHY, reason).apply()
     }
 
-    private fun forced(context: Context) = prefs(context).getBoolean(FORCED, true)
+    private fun forced(context: Context) = prefs(context).contains(FORCED)
 
     private fun prefs(context: Context) = context.getSharedPreferences("uhd_canvas", Context.MODE_PRIVATE)
     private const val FORCED = "forced"
@@ -101,11 +112,7 @@ val val forced = if (p.contains(FORCED)) p.getBoolean(FORCED, true) else true
 
     // TCL reports a 1920×1080 mode on its 4K panels and names the panel in a property (75Q10L, #607).
     private fun tclPanel(): Int = systemProperty("ro.odm.tcl.panel_resolution")?.substringBefore('x')?.toIntOrNull() ?: 0
-/////  Hisense / MTK firmware reports panel size in vendor.display-size (e.g. 3840x2160).
-    private fun vendorDisplayPanel(): Int = systemProperty("vendor.display-size")?.substringBefore('x')?.toIntOrNull() ?: 0
-    // SurfaceFlinger maximum graphics plane width (e.g. 3840 on 4K-capable builds).
-    private fun sfMaxGraphicsWidth(): Int = systemProperty("ro.surface_flinger.max_graphics_width")?.toIntOrNull() ?: 0
-    
+
     private fun systemProperty(key: String): String? = runCatching {
         Class.forName("android.os.SystemProperties").getMethod("get", String::class.java).invoke(null, key) as String
     }.getOrNull()
